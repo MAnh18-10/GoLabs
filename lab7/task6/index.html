@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Чат</title>
+</head>
+<body>
+    <h3>Мой WebSocket Чат</h3>
+    <input id="msg" placeholder="Введите сообщение..." />
+    <button onclick="send()">Отправить</button>
+    <ul id="log"></ul>
+
+    <script>
+        // Подключаемся к серверу
+        const ws = new WebSocket("ws://localhost:8083/ws");
+        
+        // Когда приходит сообщение — выводим его
+        ws.onmessage = e => {
+            const li = document.createElement("li");
+            li.textContent = e.data;
+            document.getElementById("log").appendChild(li);
+        };
+        
+        // Отправка сообщения на сервер
+        function send() {
+            const input = document.getElementById("msg");
+            ws.send(input.value);
+            input.value = "";
+        }
+    </script>
+</body>
+</html>

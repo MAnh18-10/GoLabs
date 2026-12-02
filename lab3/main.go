@@ -47,7 +47,7 @@ func main() {
 	fmt.Println("После удаления индекса 2:", slice)
 
 	// Задание 6: самая длинная строка
-	strs := []string{"Go", "программирование", "код", "лабораторная"}
+	strs := []string{"конфеты", "цветочек", "телефон", "деньги"}
 	longest := ""
 	for _, v := range strs {
 		if len([]rune(v)) > len([]rune(longest)) {
